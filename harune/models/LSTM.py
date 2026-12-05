@@ -9,7 +9,7 @@ class LSTMCell(nn.Module):
         self.hidden_dim = hidden_dim
 
         # simplified Xavier initialization
-        self.scale = (input_dim + hidden_dim) * -0.5
+        self.scale = (input_dim + hidden_dim) ** -0.5
 
         self.W = nn.Parameter(
             data = torch.randn(

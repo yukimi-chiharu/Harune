@@ -25,8 +25,8 @@ def main():
     # Model configuration
     model_config = {
         "vocab_size": 128,
-        "embedding_dim": 64,
-        "hidden_dim": 128,
+        "embedding_dim": 256,
+        "hidden_dim": 4096,
     }
 
     # Training configuration
@@ -39,8 +39,8 @@ def main():
     dataset = POP909Dataset(
         root="data/raw/POP909-Dataset/POP909",
         seq_len=seq_len,
-        stride=1,
-        max_songs=100,
+        stride=4,
+        max_songs=None,
     )
 
     loader = DataLoader(
@@ -120,6 +120,12 @@ def main():
 
         print(f"Elapsed: {elapsed:.2f} s")
         print(f"Throughput: {throughput:.0f} tokens/s")
+
+        # memory
+        print(
+           f"Peak Memory: "
+           f"{torch.cuda.max_memory_allocated() / 1024**3:.2f} GiB"
+        )
 
         torch.save(
             {

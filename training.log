@@ -1,0 +1,85 @@
+training deice  cuda
+GPU: NVIDIA GeForce RTX 3090
+Songs: 908
+Samples: 63146
+Steps per epoch: 247
+Epoch 1/20: Loss = 2.2185
+Elapsed: 84.31 s
+Throughput: 47932 tokens/s
+Peak Memory: 3.38 GiB
+Epoch 2/20: Loss = 1.5846
+Elapsed: 85.78 s
+Throughput: 47110 tokens/s
+Peak Memory: 3.38 GiB
+Epoch 3/20: Loss = 0.5616
+Elapsed: 86.45 s
+Throughput: 46747 tokens/s
+Peak Memory: 3.38 GiB
+Epoch 4/20: Loss = 0.2679
+Elapsed: 86.44 s
+Throughput: 46752 tokens/s
+Peak Memory: 3.38 GiB
+Epoch 5/20: Loss = 0.2259
+Elapsed: 86.60 s
+Throughput: 46664 tokens/s
+Peak Memory: 3.38 GiB
+Epoch 6/20: Loss = 0.2081
+Elapsed: 86.44 s
+Throughput: 46753 tokens/s
+Peak Memory: 3.38 GiB
+Epoch 7/20: Loss = 0.1944
+Elapsed: 86.53 s
+Throughput: 46705 tokens/s
+Peak Memory: 3.38 GiB
+Epoch 8/20: Loss = 0.1862
+Elapsed: 86.38 s
+Throughput: 46783 tokens/s
+Peak Memory: 3.38 GiB
+Epoch 9/20: Loss = 0.1803
+Elapsed: 86.53 s
+Throughput: 46704 tokens/s
+Peak Memory: 3.38 GiB
+Epoch 10/20: Loss = 0.1757
+Elapsed: 86.54 s
+Throughput: 46697 tokens/s
+Peak Memory: 3.38 GiB
+Epoch 11/20: Loss = 0.1720
+Elapsed: 86.59 s
+Throughput: 46671 tokens/s
+Peak Memory: 3.38 GiB
+Epoch 12/20: Loss = 0.1693
+Elapsed: 86.66 s
+Throughput: 46633 tokens/s
+Peak Memory: 3.38 GiB
+Epoch 13/20: Loss = 0.1668
+Elapsed: 86.48 s
+Throughput: 46732 tokens/s
+Peak Memory: 3.38 GiB
+Epoch 14/20: Loss = 0.1652
+Elapsed: 86.53 s
+Throughput: 46704 tokens/s
+Peak Memory: 3.38 GiB
+Epoch 15/20: Loss = 0.1631
+Elapsed: 86.36 s
+Throughput: 46795 tokens/s
+Peak Memory: 3.38 GiB
+Epoch 16/20: Loss = 0.1619
+Elapsed: 86.61 s
+Throughput: 46661 tokens/s
+Peak Memory: 3.38 GiB
+Epoch 17/20: Loss = 0.1606
+Elapsed: 86.52 s
+Throughput: 46707 tokens/s
+Peak Memory: 3.38 GiB
+Epoch 18/20: Loss = 0.1590
+Elapsed: 86.52 s
+Throughput: 46708 tokens/s
+Peak Memory: 3.38 GiB
+Epoch 19/20: Loss = 0.1580
+Elapsed: 86.58 s
+Throughput: 46676 tokens/s
+Peak Memory: 3.38 GiB
+Epoch 20/20: Loss = 0.1570
+Elapsed: 86.53 s
+Throughput: 46704 tokens/s
+Peak Memory: 3.38 GiB

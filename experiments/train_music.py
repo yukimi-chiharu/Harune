@@ -29,7 +29,7 @@ def main():
         root="data/raw/POP909-Dataset/POP909",
         seq_len=seq_len,
         stride=1,
-        max_songs=10,
+        max_songs=100,
     )
 
     loader = DataLoader(
@@ -87,7 +87,7 @@ def main():
             "model_config": model_config,
             "model_state_dict": model.state_dict(),
         },
-        save_dir / "music_lstm_v1.pt",
+        save_dir / "music_lstm_v1_100.pt",
     )
 
 

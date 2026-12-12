@@ -38,6 +38,7 @@ class POP909Dataset(Dataset):
             score = read_midi(
                 path,
                 track_name="MELODY",
+                allow_overlapping_notes=True,
             )
 
             tokens = torch.tensor(

@@ -1,3 +1,5 @@
+from collections import deque
+
 import mido
 
 from harune.music.score import Score, Note
@@ -61,7 +63,9 @@ def write_midi(
 
 def read_midi(
     path, 
-    track_name: str | None = None
+    track_name: str | None = None,
+    *,
+    allow_overlapping_notes: bool = False,
 ) -> Score:
     midi = mido.MidiFile(path)
 
@@ -70,8 +74,6 @@ def read_midi(
 
     current_time = 0
     bpm = 120.0
-
-    midi = mido.MidiFile(path)
 
     if track_name is None:
         tracks = midi.tracks
@@ -96,13 +98,12 @@ def read_midi(
         elif msg.type == "note_on" and msg.velocity > 0:
             key = (msg.channel, msg.note)
 
-            if key in active_notes:
+            if key in active_notes and not allow_overlapping_notes:
                 raise ValueError("Overlapping same-pitch notes")
 
-            active_notes[key] = (
-                current_time,
-                msg.velocity,
-            )
+            if key not in active_notes:
+                active_notes[key] = deque()
+            active_notes[key].append((current_time, msg.velocity))
 
         elif (
             msg.type == "note_off"
@@ -113,7 +114,11 @@ def read_midi(
             if key not in active_notes:
                 continue
 
-            start, velocity = active_notes.pop(key)
+            # A note-off closes the earliest still-active note for this key.
+            pending = active_notes[key]
+            start, velocity = pending.popleft()
+            if not pending:
+                del active_notes[key]
 
             notes.append(
                 Note(

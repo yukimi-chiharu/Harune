@@ -13,7 +13,7 @@ def main():
 
     # Load checkpoint
     checkpoint = torch.load(
-        "outputs/music_lstm_v1.pt",
+        "outputs/music_lstm_v1_100.pt",
         map_location="cpu",
         weights_only=True,
     )
@@ -48,7 +48,7 @@ def main():
 
     # Export MIDI
     Path("outputs").mkdir(exist_ok=True)
-    write_midi(score, "outputs/generated_v1.mid")
+    write_midi(score, "outputs/generated_v1_100.mid")
 
 
 if __name__ == "__main__":

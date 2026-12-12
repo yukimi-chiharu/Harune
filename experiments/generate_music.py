@@ -11,9 +11,11 @@ from harune.music.midi import write_midi
 def main():
     torch.manual_seed(42)
 
+    name = "music_lstm_v1_100"
+
     # Load checkpoint
     checkpoint = torch.load(
-        "outputs/music_lstm_v1_100.pt",
+        f"outputs/{name}.pt",
         map_location="cpu",
         weights_only=True,
     )
@@ -48,7 +50,7 @@ def main():
 
     # Export MIDI
     Path("outputs").mkdir(exist_ok=True)
-    write_midi(score, "outputs/generated_v1_100.mid")
+    write_midi(score, f"outputs/{name}.mid")
 
 
 if __name__ == "__main__":
